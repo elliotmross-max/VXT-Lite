@@ -1,0 +1,17 @@
+{
+  "id": "vxtlite",
+  "name": "VXT Lite",
+  "abbrev": "VXL",
+  "version": "0.1.0",
+  "description": "Low-CPU sample synth that plays V-Synth XT patches you render yourself",
+  "license": "GPL-3.0",
+  "dsp": "dsp.so",
+  "api_version": 2,
+  "component_type": "sound_generator",
+  "capabilities": {
+    "chainable": true,
+    "audio_out": true,
+    "midi_in": true,
+    "component_type": "sound_generator"
+  }
+}
