@@ -17,11 +17,11 @@ static __thread int on_audio;
 static int violations, fails;
 void *__real_malloc(size_t); void *__real_calloc(size_t, size_t); void __real_free(void *);
 FILE *__real_fopen(const char *, const char *); DIR *__real_opendir(const char *);
-void *__wrap_malloc(size_t n) { violations += on_audio; return __real_malloc(n); }
-void *__wrap_calloc(size_t a, size_t b) { violations += on_audio; return __real_calloc(a, b); }
-void __wrap_free(void *p) { violations += on_audio; __real_free(p); }
-FILE *__wrap_fopen(const char *a, const char *b) { violations += on_audio; return __real_fopen(a, b); }
-DIR *__wrap_opendir(const char *a) { violations += on_audio; return __real_opendir(a); }
+void *__wrap_malloc(size_t n) { if (on_audio) violations++; return __real_malloc(n); }
+void *__wrap_calloc(size_t a, size_t b) { if (on_audio) violations++; return __real_calloc(a, b); }
+void __wrap_free(void *p) { if (on_audio) violations++; __real_free(p); }
+FILE *__wrap_fopen(const char *a, const char *b) { if (on_audio) violations++; return __real_fopen(a, b); }
+DIR *__wrap_opendir(const char *a) { if (on_audio) violations++; return __real_opendir(a); }
 
 #define CHECK(c, msg) do { int ok_ = (c); printf("%s  %s\n", ok_ ? "ok  " : "FAIL", msg); fails += !ok_; } while (0)
 
